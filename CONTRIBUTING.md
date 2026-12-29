@@ -10,7 +10,7 @@ Open an [issue](https://github.com/nullrid3r/HeatMapHero/issues/new/choose) and 
 
 1. Fork the repository and follow **Run from source** in the [README](README.md#run-from-source).
 2. Make your change. The page in `web/` is plain HTML, CSS and JavaScript: edit a file and reload.
-3. Try it in the app. There are no automated tests yet, so say in the pull request what you tried and on which system.
+3. Run the tests with `python -m unittest discover -s tests`. They only cover part of the code, so try your change in the app too, and say in the pull request what you tried and on which system.
 
 A few things to keep in mind:
 
