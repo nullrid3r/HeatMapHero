@@ -141,14 +141,14 @@ class WiFiAnalyzer:
             wifi_info = {}
             for line in result.stdout.split('\n'):
                 line = line.strip()
-                if 'Connected to' in line:
-                    wifi_info['bssid'] = line.split()[-1]
+                if line.startswith('Connected to '):
+                    wifi_info['bssid'] = line.split()[2]
                 elif 'SSID:' in line:
                     wifi_info['ssid'] = line.split('SSID: ')[1]
                 elif 'freq:' in line:
                     wifi_info['frequency'] = line.split('freq: ')[1].split()[0]
-                elif 'signal:' in line:
-                    wifi_info['rssi'] = line.split('signal: ')[1].split()[0]
+                elif signal := re.match(r'signal:\s+(-?\d+)(?:\s|$)', line):
+                    wifi_info['rssi'] = int(signal.group(1))
                 elif 'tx bitrate:' in line:
                     wifi_info['tx_rate'] = line.split('tx bitrate: ')[1]
             
@@ -163,7 +163,7 @@ class WiFiAnalyzer:
             return {
                 'ssid': wifi_info.get('ssid', 'N/A'),
                 'bssid': wifi_info.get('bssid', 'N/A'),
-                'rssi': self._safe_int(wifi_info.get('rssi', '0')),
+                'rssi': wifi_info.get('rssi', 'N/A'),
                 'frequency': wifi_info.get('frequency', 'N/A'),
                 'tx_rate': wifi_info.get('tx_rate', 'N/A')
             }
